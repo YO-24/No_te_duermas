@@ -1,0 +1,31 @@
+{
+  "rules": {
+    "usuarios": {
+      ".read": "auth != null && root.child('usuarios').child(auth.uid).child('rol').val() == 'admin'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || root.child('usuarios').child(auth.uid).child('rol').val() == 'admin')",
+        "email": {
+          ".write": "auth != null && auth.uid == $uid"
+        },
+        "rol": {
+          ".write": "auth != null && ((!data.exists() && newData.val() == 'usuario' && auth.uid == $uid) || root.child('usuarios').child(auth.uid).child('rol').val() == 'admin')"
+        }
+      }
+    },
+    "mochila_01": {
+      ".read": "auth != null",
+      "estado_alarma": {
+        ".write": "auth != null"
+      },
+      "movimiento_detectado": {
+        ".write": "auth != null"
+      },
+      "ubicacion": {
+        ".write": "auth != null"
+      },
+      "restricciones": {
+        ".write": "auth != null"
+      }
+    }
+  }
+}
